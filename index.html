@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Shaadi 💍</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            color: #0ff;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        /* Screens */
+        .screen {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        /* Button */
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            background: #0ff;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Images */
+        img {
+            width: 220px;
+            margin: 10px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+            transition: 0.5s;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Scan effect */
+        .scan-box {
+            position: relative;
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 220px;
+            height: 4px;
+            background: lime;
+            animation: scan 2s infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+
+            100% {
+                top: 220px;
+            }
+        }
+
+        /* Chat */
+        .chat {
+            width: 90%;
+        }
+
+        .bubble {
+            padding: 10px 15px;
+            margin: 10px;
+            border-radius: 15px;
+            max-width: 60%;
+        }
+
+        .left {
+            background: #222;
+            align-self: flex-start;
+        }
+
+        .right {
+            background: #0ff;
+            color: black;
+            align-self: flex-end;
+        }
+
+        /* Blast */
+        .blast {
+            font-size: 45px;
+            color: white;
+            animation: shake 0.5s infinite;
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translate(2px, 2px);
+            }
+
+            50% {
+                transform: translate(-2px, -2px);
+            }
+        }
+
+        /* Date */
+        h1 {
+            font-size: 50px;
+        }
+
+        .kidBox {
+            position: fixed;
+            bottom: 10px;
+            text-align: center;
+            display: none;
+            z-index: 10;
+        }
+
+        #kidLeftBox {
+            left: 10px;
+        }
+
+        #kidRightBox {
+            right: 10px;
+        }
+
+        .kidBox img {
+            width: 80px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #0ff;
+        }
+
+        /* 🪄 bounce */
+        .bounce {
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 👄 fake lips movement */
+        .talk {
+            animation: talk 0.2s infinite;
+        }
+
+        @keyframes talk {
+            0% {
+                transform: scaleY(1);
+            }
+
+            100% {
+                transform: scaleY(1.1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- START -->
+    <div id="start" class="screen active">
+        <h2>MISSION SHAADI 💍</h2>
+        <button onclick="unlockAudio(); startMission();">▶ START</button>
+    </div>
+
+    <!-- SCAN -->
+    <div id="scan" class="screen">
+        <h2>Scanning Subjects...</h2>
+
+        <div class="scan-box">
+            <img src="images/laxmi.png">
+            <div class="scan-line"></div>
+        </div>
+
+        <div class="scan-box">
+            <img src="images/doddappa.png">
+            <div class="scan-line"></div>
+        </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="screen">
+        <h1>MATCH 100% ❤️</h1>
+    </div>
+
+    <!-- MAFIA GROOM -->
+    <div id="mafia" class="screen">
+        <h2>The Groom 😎</h2>
+        <img src="images/groom_mafia.png">
+        <p>Power • Style • Attitude</p>
+    </div>
+
+    <!-- ELEGANT -->
+    <div id="elegant" class="screen">
+        <h2>Royal Couple 🌸</h2>
+        <img src="images/groom_garden.png">
+        <img src="images/bride_garden.png">
+    </div>
+
+    <!-- COUPLE -->
+    <div id="couple" class="screen">
+        <h2>Laxmi ❤️ Doddappa</h2>
+        <img src="images/couple_final.png">
+    </div>
+
+    <!-- CHARACTER -->
+    <div id="char" class="screen">
+        <h2>Laxmi ❤️</h2>
+        <p>Strong • Caring • Pure</p>
+
+        <h2>Doddappa 😎</h2>
+        <p>Calm • Responsible • Fun</p>
+    </div>
+
+    <!-- CHAT -->
+    <div id="chat" class="screen chat"></div>
+
+    <!-- KIDS -->
+    <div id="kidLeftBox" class="kidBox">
+        <img id="kidLeftImg" src="images/gubbi.png">
+        <p>Gubbi 👧</p>
+    </div>
+
+    <div id="kidRightBox" class="kidBox">
+        <img id="kidRightImg" src="images/puttu.png">
+        <p>Puttu 👧</p>
+    </div>
+
+    <!-- BLAST -->
+    <div id="blast" class="screen">
+        <div class="blast">HEY YOUUU 🔥</div>
+        <h2>YOU ARE INVITED 💃🕺</h2>
+        <h2>LET'S BLAST THIS WEDDING 🎉</h2>
+    </div>
+
+    <!-- DATE -->
+    <div id="date" class="screen">
+        <h1>13 • 05 • 2026</h1>
+    </div>
+
+    <!-- GALLERY -->
+    <div id="gallery" class="screen">
+        <img id="slide" src="images/eng1.png">
+    </div>
+
+    <script>
+        const scanSound = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3");
+        const blastSound = new Audio("https://cdn.pixabay.com/download/audio/2022/03/24/audio_4c1a7caa44.mp3");
+        const bg = new Audio("https://cdn.pixabay.com/download/audio/2022/11/03/audio_1b9d7f6f9a.mp3");
+
+        bg.loop = true;
+        bg.volume = 0.3;
+
+        function show(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function unlockAudio() {
+            bg.muted = false;
+
+            bg.play().then(() => {
+                bg.pause();
+                bg.currentTime = 0;
+            }).catch(() => { });
+        }
+
+        function startMission() {
+
+            // 🔓 FORCE UNLOCK AUDIO (IMPORTANT)
+            bg.muted = false;
+            bg.currentTime = 0;
+
+            bg.play().then(() => {
+                console.log("BG started ✅");
+            }).catch((e) => {
+                console.log("BG blocked ❌", e);
+            });
+
+            show('scan');
+
+            // 🔊 scan sound
+            scanSound.currentTime = 0;
+            scanSound.play().catch(() => { });
+
+            // 🎬 flow
+            setTimeout(() => show('result'), 4000);
+            setTimeout(() => show('mafia'), 6000);
+            setTimeout(() => show('elegant'), 9000);
+            setTimeout(() => show('couple'), 12000);
+            setTimeout(() => show('char'), 15000);
+            setTimeout(startChat, 18000);
+        }
+
+        /* CHAT */
+        const messages = [
+            { text: "What’s happening on May 13?", side: "left" },
+            { text: "Big news 😎", side: "right" },
+            { text: "Tell me fast!!", side: "left" },
+            { text: "Laxmi atthe wedding 💍", side: "right" },
+            { text: "OMG 😍", side: "left" },
+            { text: "Food + dance + fun 🎉", side: "right" }
+        ];
+
+        let i = 0;
+
+        function speak(text, side) {
+            const s = new SpeechSynthesisUtterance(text);
+
+            s.pitch = 1.8;   // 👶 kid voice
+            s.rate = 1;
+
+            // 🪄 start animation
+            const img = side === "left"
+                ? document.getElementById("kidLeftImg")
+                : document.getElementById("kidRightImg");
+
+            img.classList.add("bounce", "talk");
+
+            s.onend = () => {
+                img.classList.remove("bounce", "talk");
+            };
+
+            speechSynthesis.speak(s);
+        }
+
+        function startChat() {
+            show('chat');
+
+            document.getElementById("kidLeftBox").style.display = "block";
+            document.getElementById("kidRightBox").style.display = "block";
+
+            nextMsg();
+        }
+
+        function nextMsg() {
+            if (i >= messages.length) {
+
+                setTimeout(() => {
+                    show('dance'); // 🔥 NEW SCREEN
+                    blastSound.play().catch(() => { });
+                    confetti(); // 🎉
+                }, 1000);
+
+                // hide kids after chat
+                document.getElementById("kidLeftBox").style.display = "none";
+                document.getElementById("kidRightBox").style.display = "none";
+
+                setTimeout(() => show('blast'), 4000);
+                setTimeout(() => show('date'), 7000);
+                setTimeout(startGallery, 10000);
+                return;
+            }
+
+            const msg = document.createElement('div');
+            msg.className = "bubble " + messages[i].side;
+            msg.innerText = messages[i].text;
+
+            document.getElementById('chat').appendChild(msg);
+
+            speak(messages[i].text, messages[i].side);
+
+            // 🔊 chat pop sound
+            scanSound.currentTime = 0;
+            scanSound.play().catch(() => { });
+
+            i++;
+            setTimeout(nextMsg, 2000);
+        }
+
+        /* CONFETTI */
+        function confetti() {
+            for (let i = 0; i < 40; i++) {
+                let c = document.createElement("div");
+                c.style.position = "fixed";
+                c.style.width = "6px";
+                c.style.height = "6px";
+                c.style.background = "hsl(" + Math.random() * 360 + ",100%,50%)";
+                c.style.left = Math.random() * 100 + "vw";
+                c.style.top = "-10px";
+                c.style.animation = "fall 3s linear";
+                document.body.appendChild(c);
+
+                setTimeout(() => c.remove(), 3000);
+            }
+        }
+
+        /* GALLERY */
+        const images = [
+            "images/eng1.png",
+            "images/eng2.png"
+        ];
+
+        let g = 0;
+
+        function startGallery() {
+            show('gallery');
+            setInterval(() => {
+                document.getElementById('slide').src = images[g];
+                g = (g + 1) % images.length;
+            }, 2000);
+        }
+    </script>
+
+</body>
+
+</html>
